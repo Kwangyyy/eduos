@@ -19,6 +19,8 @@ const TOOLS = [
   { href: "/ai/tutor", key: "navTutor", desc: "tutorSubtitle", icon: "🎓" },
   { href: "/ai/insights", key: "navInsights", desc: "insightsSubtitle", icon: "📊" },
   { href: "/ai/homework", key: "navHomework", desc: "homeworkSubtitle", icon: "✅" },
+  { href: "/ai/parent", key: "navParent", desc: "parentSubtitle", icon: "💬" },
+  { href: "/ai/timetable", key: "navTimetable", desc: "timetableSubtitle", icon: "🗓️" },
   { href: "/ai/marketing", key: "navMarketing", desc: "marketingSubtitle", icon: "📣" },
   { href: "/ai/analytics", key: "navAnalytics", desc: "analyticsSubtitle", icon: "📈" },
 ];

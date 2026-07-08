@@ -125,6 +125,11 @@ export const getStudentsInCourse = (courseId: string): Student[] => {
   return students.filter((s) => ids.has(s.id));
 };
 
+export const getCoursesForStudent = (studentId: string): Course[] => {
+  const ids = new Set(enrollments.filter((e) => e.studentId === studentId).map((e) => e.courseId));
+  return courses.filter((c) => ids.has(c.id));
+};
+
 export const getScores = (courseId: string, studentId?: string): ScoreRecord[] =>
   scores.filter((r) => r.courseId === courseId && (!studentId || r.studentId === studentId));
 

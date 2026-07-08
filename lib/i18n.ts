@@ -31,6 +31,8 @@ const DICT: Record<string, Bilingual> = {
   navHomework: { th: "ตรวจการบ้าน AI", en: "AI Homework" },
   navAnalytics: { th: "รายงานผู้บริหาร AI", en: "AI Analytics" },
   navExam: { th: "ออกข้อสอบ AI", en: "AI Exam" },
+  navParent: { th: "แชตผู้ปกครอง AI", en: "AI Parent Chat" },
+  navTimetable: { th: "จัดตารางสอน AI", en: "AI Timetable" },
 
   // roles
   roleLabel: { th: "บทบาท", en: "Role" },
@@ -206,6 +208,41 @@ const DICT: Record<string, Bilingual> = {
   exHideKey: { th: "ซ่อนเฉลย", en: "Hide answer key" },
   exAnswerKey: { th: "เฉลย", en: "Answer key" },
   print: { th: "พิมพ์ / บันทึก PDF", en: "Print / Save PDF" },
+
+  // parent communicator
+  parentTitle: { th: "ร่างข้อความถึงผู้ปกครองด้วย AI", en: "AI Parent Communicator" },
+  parentSubtitle: {
+    th: "เลือกนักเรียนและวัตถุประสงค์ AI ร่างข้อความจากข้อมูลจริง พร้อมส่ง LINE",
+    en: "Pick a student & purpose — AI drafts a message from real data, ready to send",
+  },
+  fStudent: { th: "นักเรียน", en: "Student" },
+  fIntent: { th: "วัตถุประสงค์", en: "Purpose" },
+  intentProgress: { th: "อัปเดตความก้าวหน้า", en: "Progress update" },
+  intentAbsence: { th: "เรื่องการขาดเรียน", en: "Absence follow-up" },
+  intentExam: { th: "เตือนสอบ", en: "Exam reminder" },
+  intentPraise: { th: "ชมเชย", en: "Praise" },
+  intentCustom: { th: "ระบุเอง", en: "Custom" },
+  fCustomNote: { th: "รายละเอียดเพิ่มเติม", en: "Extra note" },
+  customNotePlaceholder: { th: "ระบุเนื้อหาที่อยากสื่อถึงผู้ปกครอง…", en: "What to tell the parent…" },
+  draft: { th: "ร่างข้อความ", en: "Draft message" },
+  drafting: { th: "กำลังร่าง…", en: "Drafting…" },
+  pmDataUsed: { th: "ข้อมูลที่ใช้อ้างอิง", en: "Data used" },
+  pmMessage: { th: "ข้อความถึงผู้ปกครอง", en: "Parent Message" },
+
+  // timetable
+  timetableTitle: { th: "จัดตารางสอนด้วย AI", en: "AI Timetable Scheduler" },
+  timetableSubtitle: {
+    th: "สร้างตารางสอนรายสัปดาห์แบบไม่ชนกัน กระจายคอร์สในหลายวัน",
+    en: "Build a clash-free weekly timetable, courses spread across days",
+  },
+  fSessionsPerWeek: { th: "คาบต่อสัปดาห์ (ต่อคอร์ส)", en: "Sessions/week per course" },
+  fDays: { th: "วันที่สอน", en: "Teaching days" },
+  fSlots: { th: "ช่วงเวลา", en: "Time slots" },
+  buildTimetable: { th: "จัดตาราง", en: "Build timetable" },
+  building: { th: "กำลังจัด…", en: "Scheduling…" },
+  ttFree: { th: "ว่าง", en: "Free" },
+  ttSummary: { th: "สรุป", en: "Summary" },
+  ttNotes: { th: "หมายเหตุ", en: "Notes" },
 
   // misc
   error: { th: "เกิดข้อผิดพลาด ลองใหม่อีกครั้ง", en: "Something went wrong. Please retry." },

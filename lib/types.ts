@@ -191,3 +191,38 @@ export interface ExamPaper {
   durationMin: number;
   sections: ExamSection[];
 }
+
+// ── AI Parent Communicator ──────────────────────────────────────────────────
+
+export type ParentIntent = "progress" | "absence" | "exam" | "praise" | "custom";
+
+export interface ParentMessage {
+  source: "ai" | "template";
+  studentName: string;
+  courseName: string;
+  avgScorePct: number;
+  attendancePct: number;
+  risk: RiskLevel;
+  intent: ParentIntent;
+  message: string;         // ready-to-send Thai message
+}
+
+// ── AI Timetable Scheduler ──────────────────────────────────────────────────
+
+export interface TimetableCell {
+  day: string;
+  slot: string;
+  courseId?: string;
+  courseName?: string;
+  teacher?: string;
+}
+
+export interface Timetable {
+  source: "ai" | "rule";
+  days: string[];
+  slots: string[];
+  cells: TimetableCell[];  // one per (day, slot); course fields absent = free
+  unplaced: number;        // sessions that couldn't fit without a clash
+  notes: string[];         // Thai warnings / observations
+  summary: string;         // Thai one-paragraph summary
+}

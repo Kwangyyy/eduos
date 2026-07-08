@@ -13,6 +13,8 @@ const LINKS = [
   { href: "/ai/tutor", key: "navTutor" },
   { href: "/ai/insights", key: "navInsights" },
   { href: "/ai/homework", key: "navHomework" },
+  { href: "/ai/parent", key: "navParent" },
+  { href: "/ai/timetable", key: "navTimetable" },
   { href: "/ai/marketing", key: "navMarketing" },
   { href: "/ai/analytics", key: "navAnalytics" },
 ];
