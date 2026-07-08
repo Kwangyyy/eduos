@@ -1,0 +1,139 @@
+// Shared domain types for EduOS Tutor Edition (Iteration 1).
+// Kept deliberately small — the AI-first MVP only needs enough of the Academic
+// domain (PRD §8) for the three AI tools to operate on real data.
+
+export interface Bilingual {
+  th: string;
+  en: string;
+}
+
+export type Lang = "th" | "en";
+
+// Thai education levels used by the tutoring-school context.
+export type GradeLevel =
+  | "ป.4" | "ป.5" | "ป.6"
+  | "ม.1" | "ม.2" | "ม.3"
+  | "ม.4" | "ม.5" | "ม.6";
+
+export type Subject =
+  | "math"
+  | "science"
+  | "physics"
+  | "chemistry"
+  | "biology"
+  | "english"
+  | "thai"
+  | "social";
+
+export interface Course {
+  id: string;
+  name: Bilingual;
+  subject: Subject;
+  level: GradeLevel;
+  teacher: string;
+}
+
+export interface Student {
+  id: string;
+  name: string;         // Thai display name
+  nickname: string;
+  level: GradeLevel;
+  guardian: string;     // parent/guardian name
+}
+
+export interface Enrollment {
+  studentId: string;
+  courseId: string;
+}
+
+// A single graded assessment result for a student in a course.
+export interface ScoreRecord {
+  studentId: string;
+  courseId: string;
+  assessment: string;   // e.g. "Quiz 1", "Midterm"
+  score: number;        // raw score
+  max: number;          // out of
+  date: string;         // ISO date
+}
+
+// One session's attendance mark.
+export interface AttendanceRecord {
+  studentId: string;
+  courseId: string;
+  date: string;         // ISO date
+  status: "present" | "absent" | "late";
+}
+
+// ── AI Content Generator ────────────────────────────────────────────────────
+
+export interface QuizQuestion {
+  question: string;
+  choices: string[];       // 4 options
+  answerIndex: number;     // 0-based index of the correct choice
+  explanation: string;
+}
+
+export interface GeneratedContent {
+  id: string;
+  subject: Subject;
+  level: GradeLevel;
+  topic: string;
+  createdAt: string;       // ISO
+  source: "ai" | "template";
+  lessonObjectives: string[];
+  lessonOutline: string[];
+  quiz: QuizQuestion[];
+  worksheet: string[];     // short-answer / practice prompts
+}
+
+// ── AI Learning Insights ────────────────────────────────────────────────────
+
+export type RiskLevel = "low" | "medium" | "high";
+
+export interface StudentInsight {
+  studentId: string;
+  studentName: string;
+  avgScorePct: number;     // 0-100
+  attendancePct: number;   // 0-100
+  risk: RiskLevel;
+  flags: string[];         // short reasons, in Thai
+  parentSummary: string;   // parent-friendly Thai paragraph
+}
+
+export interface ClassInsight {
+  courseId: string;
+  courseName: string;
+  source: "ai" | "rule";
+  headline: string;        // Thai one-liner
+  atRiskCount: number;
+  students: StudentInsight[];
+}
+
+// ── AI Marketing Generator ──────────────────────────────────────────────────
+
+export type MarketingChannel = "facebook" | "line" | "instagram";
+export type MarketingTone = "professional" | "friendly" | "trendy";
+
+export interface MarketingResult {
+  source: "ai" | "template";
+  channel: MarketingChannel;
+  headlines: string[];     // 3 ad headline variations
+  caption: string;         // main social post body
+  hashtags: string[];
+  lineBroadcast: string;   // short push-style message
+  callToAction: string;
+}
+
+// ── AI Homework Review ──────────────────────────────────────────────────────
+
+export type HomeworkVerdict = "correct" | "partial" | "incorrect" | "needs_review";
+
+export interface HomeworkReview {
+  source: "ai" | "template";
+  score: number;           // 0-100
+  verdict: HomeworkVerdict;
+  strengths: string[];     // Thai
+  improvements: string[];  // Thai
+  modelAnswer: string;     // Thai — an ideal/reference answer
+  encouragement: string;   // Thai — a supportive closing line
+}
