@@ -9,6 +9,7 @@ import { LanguageToggle } from "./LanguageToggle";
 const LINKS = [
   { href: "/", key: "navHome" },
   { href: "/ai/content", key: "navContent" },
+  { href: "/ai/exam", key: "navExam" },
   { href: "/ai/tutor", key: "navTutor" },
   { href: "/ai/insights", key: "navInsights" },
   { href: "/ai/homework", key: "navHomework" },

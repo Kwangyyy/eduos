@@ -30,6 +30,7 @@ const DICT: Record<string, Bilingual> = {
   navMarketing: { th: "การตลาด AI", en: "AI Marketing" },
   navHomework: { th: "ตรวจการบ้าน AI", en: "AI Homework" },
   navAnalytics: { th: "รายงานผู้บริหาร AI", en: "AI Analytics" },
+  navExam: { th: "ออกข้อสอบ AI", en: "AI Exam" },
 
   // roles
   roleLabel: { th: "บทบาท", en: "Role" },
@@ -180,6 +181,31 @@ const DICT: Record<string, Bilingual> = {
   anByCourse: { th: "แยกตามคอร์ส", en: "By Course" },
   anCourseName: { th: "คอร์ส", en: "Course" },
   anStudents: { th: "นักเรียน", en: "Students" },
+
+  // exam generator
+  examTitle: { th: "ออกข้อสอบเสมือนจริงด้วย AI", en: "AI Exam Generator" },
+  examSubtitle: {
+    th: "สร้างข้อสอบทั้งชุด (ปรนัย + อัตนัย) พร้อมคะแนน เวลาสอบ และเฉลย",
+    en: "Full mock-exam paper (MCQ + written) with marks, time & answer key",
+  },
+  fScope: { th: "ขอบเขตเนื้อหา", en: "Content scope" },
+  scopePlaceholder: { th: "เช่น สมการกำลังสอง, พาราโบลา", en: "e.g. Quadratic equations, parabolas" },
+  fMcqCount: { th: "จำนวนข้อปรนัย", en: "MCQ count" },
+  fShortCount: { th: "จำนวนข้ออัตนัย", en: "Written count" },
+  fDifficulty: { th: "ระดับความยาก", en: "Difficulty" },
+  diffEasy: { th: "ง่าย", en: "Easy" },
+  diffMedium: { th: "ปานกลาง", en: "Medium" },
+  diffHard: { th: "ยาก", en: "Hard" },
+  diffMixed: { th: "คละระดับ", en: "Mixed" },
+  createExam: { th: "สร้างข้อสอบ", en: "Generate exam" },
+  exTotalMarks: { th: "คะแนนเต็ม", en: "Total marks" },
+  exDuration: { th: "เวลาสอบ", en: "Duration" },
+  exMinutes: { th: "นาที", en: "min" },
+  exMarks: { th: "คะแนน", en: "marks" },
+  exShowKey: { th: "แสดงเฉลย", en: "Show answer key" },
+  exHideKey: { th: "ซ่อนเฉลย", en: "Hide answer key" },
+  exAnswerKey: { th: "เฉลย", en: "Answer key" },
+  print: { th: "พิมพ์ / บันทึก PDF", en: "Print / Save PDF" },
 
   // misc
   error: { th: "เกิดข้อผิดพลาด ลองใหม่อีกครั้ง", en: "Something went wrong. Please retry." },

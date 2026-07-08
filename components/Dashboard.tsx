@@ -15,6 +15,7 @@ interface Props {
 
 const TOOLS = [
   { href: "/ai/content", key: "navContent", desc: "contentSubtitle", icon: "📝" },
+  { href: "/ai/exam", key: "navExam", desc: "examSubtitle", icon: "🧪" },
   { href: "/ai/tutor", key: "navTutor", desc: "tutorSubtitle", icon: "🎓" },
   { href: "/ai/insights", key: "navInsights", desc: "insightsSubtitle", icon: "📊" },
   { href: "/ai/homework", key: "navHomework", desc: "homeworkSubtitle", icon: "✅" },

@@ -161,3 +161,33 @@ export interface SchoolAnalytics {
   narrative: string;                // Thai executive summary paragraph
   recommendations: string[];        // Thai action items for the owner
 }
+
+// ── AI Exam Generator (full mock-exam paper) ────────────────────────────────
+
+export type Difficulty = "easy" | "medium" | "hard" | "mixed";
+
+export interface ExamItem {
+  prompt: string;
+  choices?: string[];      // present for multiple-choice items only
+  answer: string;          // answer key / model answer
+  marks: number;
+}
+
+export interface ExamSection {
+  id: string;
+  title: string;           // e.g. "ตอนที่ 1: ปรนัย"
+  instruction: string;
+  items: ExamItem[];
+}
+
+export interface ExamPaper {
+  source: "ai" | "template";
+  title: string;
+  subject: Subject;
+  level: GradeLevel;
+  scope: string;
+  difficulty: Difficulty;
+  totalMarks: number;
+  durationMin: number;
+  sections: ExamSection[];
+}
