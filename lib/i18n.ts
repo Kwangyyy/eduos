@@ -29,6 +29,7 @@ const DICT: Record<string, Bilingual> = {
   navInsights: { th: "วิเคราะห์ผู้เรียน AI", en: "AI Insights" },
   navMarketing: { th: "การตลาด AI", en: "AI Marketing" },
   navHomework: { th: "ตรวจการบ้าน AI", en: "AI Homework" },
+  navAnalytics: { th: "รายงานผู้บริหาร AI", en: "AI Analytics" },
 
   // roles
   roleLabel: { th: "บทบาท", en: "Role" },
@@ -161,6 +162,24 @@ const DICT: Record<string, Bilingual> = {
   hwImprovements: { th: "สิ่งที่ควรพัฒนา", en: "Improvements" },
   hwModelAnswer: { th: "เฉลยแนะนำ", en: "Model Answer" },
   hwEncouragement: { th: "กำลังใจจากครู", en: "Encouragement" },
+
+  // analytics (executive report)
+  analyticsTitle: { th: "รายงานผู้บริหารด้วย AI", en: "AI Executive Analytics" },
+  analyticsSubtitle: {
+    th: "สรุปภาพรวมทั้งโรงเรียนจากข้อมูลจริง พร้อมข้อเสนอแนะเชิงกลยุทธ์",
+    en: "School-wide summary from live data, with strategic recommendations",
+  },
+  refresh: { th: "รีเฟรชรายงาน", en: "Refresh report" },
+  anTotalStudents: { th: "นักเรียนทั้งหมด", en: "Total students" },
+  anCourses: { th: "จำนวนคอร์ส", en: "Courses" },
+  anAvgScore: { th: "คะแนนเฉลี่ยรวม", en: "Avg score" },
+  anAttendance: { th: "อัตรามาเรียน", en: "Attendance" },
+  anAtRisk: { th: "ต้องเฝ้าระวัง", en: "At risk" },
+  anSummary: { th: "บทสรุปผู้บริหาร", en: "Executive Summary" },
+  anRecommendations: { th: "ข้อเสนอแนะ", en: "Recommendations" },
+  anByCourse: { th: "แยกตามคอร์ส", en: "By Course" },
+  anCourseName: { th: "คอร์ส", en: "Course" },
+  anStudents: { th: "นักเรียน", en: "Students" },
 
   // misc
   error: { th: "เกิดข้อผิดพลาด ลองใหม่อีกครั้ง", en: "Something went wrong. Please retry." },

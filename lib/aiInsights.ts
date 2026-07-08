@@ -36,9 +36,12 @@ function computeMetrics(courseId: string): Metrics[] {
     const present = att.filter((a) => a.status !== "absent").length;
     const attendancePct = att.length ? Math.round((present / att.length) * 100) : 100;
 
+    const hasScores = scores.length > 0;
     const flags: string[] = [];
-    if (avgScorePct < 50) flags.push(`คะแนนเฉลี่ยต่ำ (${avgScorePct}%)`);
-    else if (avgScorePct < 65) flags.push(`คะแนนเฉลี่ยพอใช้ (${avgScorePct}%) ควรเสริม`);
+    if (hasScores) {
+      if (avgScorePct < 50) flags.push(`คะแนนเฉลี่ยต่ำ (${avgScorePct}%)`);
+      else if (avgScorePct < 65) flags.push(`คะแนนเฉลี่ยพอใช้ (${avgScorePct}%) ควรเสริม`);
+    }
     if (attendancePct < 80) flags.push(`ขาดเรียนบ่อย (มาเรียน ${attendancePct}%)`);
 
     // Trend: compare last score vs first — flag a clear drop.
@@ -48,9 +51,10 @@ function computeMetrics(courseId: string): Metrics[] {
       if (last < first - 0.15) flags.push("คะแนนมีแนวโน้มลดลง");
     }
 
+    // Score-based risk only when assessments exist; attendance still counts.
     let risk: RiskLevel = "low";
-    if (avgScorePct < 50 || attendancePct < 70) risk = "high";
-    else if (avgScorePct < 65 || attendancePct < 85 || flags.length >= 2) risk = "medium";
+    if ((hasScores && avgScorePct < 50) || attendancePct < 70) risk = "high";
+    else if ((hasScores && avgScorePct < 65) || attendancePct < 85 || flags.length >= 2) risk = "medium";
 
     return { studentId: s.id, studentName: s.name, avgScorePct, attendancePct, risk, flags };
   });

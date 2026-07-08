@@ -65,34 +65,49 @@ const rawMathScores: Record<string, number[]> = {
   s8: [14, 13, 13], // ok
 };
 
-const scores: ScoreRecord[] = [];
-for (const [studentId, arr] of Object.entries(rawMathScores)) {
-  arr.forEach((score, i) => {
-    scores.push({
-      studentId,
-      courseId: "c-math-m3",
-      assessment: `Quiz ${i + 1}`,
-      score,
-      max: 20,
-      date: `2026-06-${String(9 + i * 7).padStart(2, "0")}`,
-    });
-  });
-}
+// Scores for the English class (out of 20) — only the enrolled students.
+const rawEngScores: Record<string, number[]> = {
+  s1: [16, 17, 15], // strong
+  s2: [12, 13, 11], // borderline
+  s4: [18, 17, 19], // strong
+  s6: [10, 9, 11],  // struggling
+};
 
-// ── Seed: attendance across 10 sessions (some students miss more) ───────────
-const absencesByStudent: Record<string, number> = {
-  s1: 0, s2: 1, s3: 3, s4: 1, s5: 5, s6: 0, s7: 2, s8: 1,
+const scores: ScoreRecord[] = [];
+const pushScores = (courseId: string, raw: Record<string, number[]>) => {
+  for (const [studentId, arr] of Object.entries(raw)) {
+    arr.forEach((score, i) => {
+      scores.push({
+        studentId,
+        courseId,
+        assessment: `Quiz ${i + 1}`,
+        score,
+        max: 20,
+        date: `2026-06-${String(9 + i * 7).padStart(2, "0")}`,
+      });
+    });
+  }
+};
+pushScores("c-math-m3", rawMathScores);
+pushScores("c-eng-m3", rawEngScores);
+
+// ── Seed: attendance across 10 sessions per enrolled student ────────────────
+const absencesByCourse: Record<string, Record<string, number>> = {
+  "c-math-m3": { s1: 0, s2: 1, s3: 3, s4: 1, s5: 5, s6: 0, s7: 2, s8: 1 },
+  "c-eng-m3": { s1: 1, s2: 2, s4: 0, s6: 3 },
 };
 const attendance: AttendanceRecord[] = [];
-for (const s of students) {
-  const absent = absencesByStudent[s.id] ?? 0;
-  for (let session = 0; session < 10; session++) {
-    attendance.push({
-      studentId: s.id,
-      courseId: "c-math-m3",
-      date: `2026-06-${String(2 + session * 2).padStart(2, "0")}`,
-      status: session < absent ? "absent" : session === absent ? "late" : "present",
-    });
+for (const [courseId, absences] of Object.entries(absencesByCourse)) {
+  for (const studentId of Object.keys(absences)) {
+    const absent = absences[studentId] ?? 0;
+    for (let session = 0; session < 10; session++) {
+      attendance.push({
+        studentId,
+        courseId,
+        date: `2026-06-${String(2 + session * 2).padStart(2, "0")}`,
+        status: session < absent ? "absent" : session === absent ? "late" : "present",
+      });
+    }
   }
 }
 

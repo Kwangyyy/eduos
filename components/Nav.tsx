@@ -13,6 +13,7 @@ const LINKS = [
   { href: "/ai/insights", key: "navInsights" },
   { href: "/ai/homework", key: "navHomework" },
   { href: "/ai/marketing", key: "navMarketing" },
+  { href: "/ai/analytics", key: "navAnalytics" },
 ];
 
 // Role switcher is demo-only (no real auth in Iteration 1 — see plan roadmap).

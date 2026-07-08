@@ -137,3 +137,27 @@ export interface HomeworkReview {
   modelAnswer: string;     // Thai — an ideal/reference answer
   encouragement: string;   // Thai — a supportive closing line
 }
+
+// ── AI Analytics (executive report) ─────────────────────────────────────────
+
+export interface CourseBreakdown {
+  courseId: string;
+  courseName: string;
+  studentCount: number;
+  avgScorePct: number;     // 0-100
+  attendancePct: number;   // 0-100
+  atRiskCount: number;
+}
+
+export interface SchoolAnalytics {
+  source: "ai" | "rule";
+  headline: string;                 // Thai one-liner for the director
+  totalStudents: number;
+  totalCourses: number;
+  avgScorePct: number;              // school-wide, 0-100
+  avgAttendancePct: number;         // school-wide, 0-100
+  atRiskCount: number;              // school-wide
+  courses: CourseBreakdown[];
+  narrative: string;                // Thai executive summary paragraph
+  recommendations: string[];        // Thai action items for the owner
+}

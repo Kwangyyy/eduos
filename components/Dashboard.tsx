@@ -19,6 +19,7 @@ const TOOLS = [
   { href: "/ai/insights", key: "navInsights", desc: "insightsSubtitle", icon: "📊" },
   { href: "/ai/homework", key: "navHomework", desc: "homeworkSubtitle", icon: "✅" },
   { href: "/ai/marketing", key: "navMarketing", desc: "marketingSubtitle", icon: "📣" },
+  { href: "/ai/analytics", key: "navAnalytics", desc: "analyticsSubtitle", icon: "📈" },
 ];
 
 export function Dashboard({ aiOn, activeLearningHours, contentCount, courses, students }: Props) {
