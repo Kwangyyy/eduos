@@ -9,6 +9,17 @@ export interface Bilingual {
 
 export type Lang = "th" | "en";
 
+// ── Auth / RBAC ─────────────────────────────────────────────────────────────
+export type Role = "owner" | "director" | "teacher" | "student";
+
+export interface User {
+  username: string;
+  name: string;
+  role: Role;
+  salt: string;      // hex
+  hash: string;      // hex scrypt(password, salt)
+}
+
 // Thai education levels used by the tutoring-school context.
 export type GradeLevel =
   | "ป.4" | "ป.5" | "ป.6"

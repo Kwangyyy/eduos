@@ -31,6 +31,8 @@ const DICT: Record<string, Bilingual> = {
   navHomework: { th: "ตรวจการบ้าน AI", en: "AI Homework" },
   navAnalytics: { th: "รายงานผู้บริหาร AI", en: "AI Analytics" },
   navExam: { th: "ออกข้อสอบ AI", en: "AI Exam" },
+  navAttendance: { th: "เช็กชื่อ", en: "Attendance" },
+  signOut: { th: "ออกจากระบบ", en: "Sign out" },
   navParent: { th: "แชตผู้ปกครอง AI", en: "AI Parent Chat" },
   navTimetable: { th: "จัดตารางสอน AI", en: "AI Timetable" },
 
@@ -243,6 +245,31 @@ const DICT: Record<string, Bilingual> = {
   ttFree: { th: "ว่าง", en: "Free" },
   ttSummary: { th: "สรุป", en: "Summary" },
   ttNotes: { th: "หมายเหตุ", en: "Notes" },
+
+  // login
+  loginTitle: { th: "เข้าสู่ระบบ EduOS", en: "Sign in to EduOS" },
+  loginSubtitle: { th: "ระบบจัดการโรงเรียนกวดวิชา ขับเคลื่อนด้วย AI", en: "AI-powered tutoring school OS" },
+  username: { th: "ชื่อผู้ใช้", en: "Username" },
+  password: { th: "รหัสผ่าน", en: "Password" },
+  signIn: { th: "เข้าสู่ระบบ", en: "Sign in" },
+  signingIn: { th: "กำลังเข้าสู่ระบบ…", en: "Signing in…" },
+  loginError: { th: "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง", en: "Invalid username or password" },
+  demoAccounts: { th: "บัญชีทดลอง (คลิกเพื่อกรอกอัตโนมัติ)", en: "Demo accounts (click to fill)" },
+
+  // attendance
+  attendanceTitle: { th: "เช็กชื่อเข้าเรียน", en: "Attendance" },
+  attendanceSubtitle: {
+    th: "บันทึกการเข้าเรียน — ข้อมูลถูกบันทึกถาวรและส่งต่อไปวิเคราะห์ผู้เรียนอัตโนมัติ",
+    en: "Record attendance — saved permanently and feeds AI Insights automatically",
+  },
+  atCourse: { th: "คอร์ส", en: "Course" },
+  atDate: { th: "วันที่", en: "Date" },
+  atPresent: { th: "มา", en: "Present" },
+  atLate: { th: "สาย", en: "Late" },
+  atAbsent: { th: "ขาด", en: "Absent" },
+  atSave: { th: "บันทึกการเช็กชื่อ", en: "Save attendance" },
+  atSaving: { th: "กำลังบันทึก…", en: "Saving…" },
+  atSaved: { th: "บันทึกแล้ว ✓ (ข้อมูลถาวร)", en: "Saved ✓ (persisted)" },
 
   // misc
   error: { th: "เกิดข้อผิดพลาด ลองใหม่อีกครั้ง", en: "Something went wrong. Please retry." },

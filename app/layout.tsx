@@ -3,6 +3,7 @@ import "./globals.css";
 import { I18nProvider } from "@/lib/i18n";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { SessionProviderWrapper } from "@/components/SessionProviderWrapper";
 
 export const metadata: Metadata = {
   title: "EduOS — Tutor Edition",
@@ -18,11 +19,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="th">
       <body>
-        <I18nProvider>
-          <Nav />
-          <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8">{children}</main>
-          <Footer />
-        </I18nProvider>
+        <SessionProviderWrapper>
+          <I18nProvider>
+            <Nav />
+            <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8">{children}</main>
+            <Footer />
+          </I18nProvider>
+        </SessionProviderWrapper>
       </body>
     </html>
   );

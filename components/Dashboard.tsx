@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
-import type { Bilingual, Student } from "@/lib/types";
+import { canAccess } from "@/lib/rbac";
+import type { Bilingual, Role, Student } from "@/lib/types";
 import { Badge, Card, PageHeader } from "./shared";
 
 interface Props {
+  role: Role;
   aiOn: boolean;
   activeLearningHours: number;
   contentCount: number;
@@ -17,16 +19,18 @@ const TOOLS = [
   { href: "/ai/content", key: "navContent", desc: "contentSubtitle", icon: "📝" },
   { href: "/ai/exam", key: "navExam", desc: "examSubtitle", icon: "🧪" },
   { href: "/ai/tutor", key: "navTutor", desc: "tutorSubtitle", icon: "🎓" },
-  { href: "/ai/insights", key: "navInsights", desc: "insightsSubtitle", icon: "📊" },
   { href: "/ai/homework", key: "navHomework", desc: "homeworkSubtitle", icon: "✅" },
+  { href: "/attendance", key: "navAttendance", desc: "attendanceSubtitle", icon: "🗒️" },
+  { href: "/ai/insights", key: "navInsights", desc: "insightsSubtitle", icon: "📊" },
   { href: "/ai/parent", key: "navParent", desc: "parentSubtitle", icon: "💬" },
   { href: "/ai/timetable", key: "navTimetable", desc: "timetableSubtitle", icon: "🗓️" },
   { href: "/ai/marketing", key: "navMarketing", desc: "marketingSubtitle", icon: "📣" },
   { href: "/ai/analytics", key: "navAnalytics", desc: "analyticsSubtitle", icon: "📈" },
 ];
 
-export function Dashboard({ aiOn, activeLearningHours, contentCount, courses, students }: Props) {
+export function Dashboard({ role, aiOn, activeLearningHours, contentCount, courses, students }: Props) {
   const { t, tb } = useI18n();
+  const tools = TOOLS.filter((tool) => canAccess(role, tool.href));
 
   return (
     <div>
@@ -57,7 +61,7 @@ export function Dashboard({ aiOn, activeLearningHours, contentCount, courses, st
 
       {/* AI tools */}
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {TOOLS.map((tool) => (
+        {tools.map((tool) => (
           <Link key={tool.href} href={tool.href}>
             <Card className="h-full transition hover:border-brand-300 hover:shadow-md">
               <div className="text-3xl">{tool.icon}</div>
