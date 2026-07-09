@@ -22,17 +22,17 @@ interface Metrics {
 }
 
 // Deterministic core — computed identically whether or not AI is enabled.
-function computeMetrics(tenantId: string, courseId: string): Metrics[] {
-  const students = getStudentsInCourse(tenantId, courseId);
-  return students.map((s) => {
-    const scores = getScores(tenantId, courseId, s.id);
+async function computeMetrics(tenantId: string, courseId: string): Promise<Metrics[]> {
+  const students = await getStudentsInCourse(tenantId, courseId);
+  return Promise.all(students.map(async (s) => {
+    const scores = await getScores(tenantId, courseId, s.id);
     const avgScorePct = scores.length
       ? Math.round(
           (scores.reduce((a, r) => a + r.score / r.max, 0) / scores.length) * 100,
         )
       : 0;
 
-    const att = getAttendance(tenantId, courseId, s.id);
+    const att = await getAttendance(tenantId, courseId, s.id);
     const present = att.filter((a) => a.status !== "absent").length;
     const attendancePct = att.length ? Math.round((present / att.length) * 100) : 100;
 
@@ -57,7 +57,7 @@ function computeMetrics(tenantId: string, courseId: string): Metrics[] {
     else if ((hasScores && avgScorePct < 65) || attendancePct < 85 || flags.length >= 2) risk = "medium";
 
     return { studentId: s.id, studentName: s.name, avgScorePct, attendancePct, risk, flags };
-  });
+  }));
 }
 
 function ruleParentSummary(m: Metrics): string {
@@ -100,9 +100,9 @@ const SUMMARY_SCHEMA: GeminiSchema = {
 };
 
 export async function generateClassInsight(tenantId: string, courseId: string): Promise<ClassInsight> {
-  const course = getCourse(tenantId, courseId);
+  const course = await getCourse(tenantId, courseId);
   const courseName = course ? course.name.th : courseId;
-  const metrics = computeMetrics(tenantId, courseId);
+  const metrics = await computeMetrics(tenantId, courseId);
   const atRiskCount = metrics.filter((m) => m.risk !== "low").length;
 
   const buildStudents = (

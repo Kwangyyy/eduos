@@ -17,14 +17,18 @@ export default async function HomePage() {
   const role = (user?.role ?? "student") as Role;
   const tenantId = user?.tenantId ?? "";
 
-  const students = getStudents(tenantId);
-  const courses = getCourses(tenantId);
+  const [students, courses, activeLearningHours, content] = await Promise.all([
+    getStudents(tenantId),
+    getCourses(tenantId),
+    getActiveLearningHours(tenantId),
+    getGeneratedContent(tenantId),
+  ]);
   return (
     <Dashboard
       role={role}
       aiOn={aiEnabled()}
-      activeLearningHours={getActiveLearningHours(tenantId)}
-      contentCount={getGeneratedContent(tenantId).length}
+      activeLearningHours={activeLearningHours}
+      contentCount={content.length}
       courses={courses.map((c) => ({ id: c.id, name: c.name, teacher: c.teacher }))}
       students={students}
     />

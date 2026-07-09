@@ -22,7 +22,7 @@ const clamp = (n: number, lo: number, hi: number, fb: number): number =>
   Math.max(lo, Math.min(hi, Math.round(Number.isFinite(n) ? n : fb)));
 
 // Deterministic scheduler — returns the grid + how many sessions didn't fit.
-function schedule(req: TimetableRequest): { cells: TimetableCell[]; unplaced: number } {
+async function schedule(req: TimetableRequest): Promise<{ cells: TimetableCell[]; unplaced: number }> {
   const days = req.days.length ? req.days : DEFAULT_DAYS;
   const slots = req.slots.length ? req.slots : DEFAULT_SLOTS;
   const perCourse = clamp(req.sessionsPerWeek, 1, 5, 2);
@@ -31,7 +31,7 @@ function schedule(req: TimetableRequest): { cells: TimetableCell[]; unplaced: nu
   const cells: TimetableCell[] = [];
   for (const day of days) for (const slot of slots) cells.push({ day, slot });
 
-  const courses = getCourses(req.tenantId);
+  const courses = await getCourses(req.tenantId);
   const daysUsed = new Map<string, Set<string>>(); // courseId -> set of days
   let unplaced = 0;
 
@@ -78,10 +78,10 @@ const SCHEMA: GeminiSchema = {
 export async function generateTimetable(req: TimetableRequest): Promise<Timetable> {
   const days = req.days.length ? req.days : DEFAULT_DAYS;
   const slots = req.slots.length ? req.slots : DEFAULT_SLOTS;
-  const { cells, unplaced } = schedule(req);
+  const { cells, unplaced } = await schedule(req);
 
   const capacity = days.length * slots.length;
-  const demand = getCourses(req.tenantId).length * clamp(req.sessionsPerWeek, 1, 5, 2);
+  const demand = (await getCourses(req.tenantId)).length * clamp(req.sessionsPerWeek, 1, 5, 2);
   const notes = ruleNotes(unplaced, capacity, demand);
   const placed = cells.filter((c) => c.courseId);
 

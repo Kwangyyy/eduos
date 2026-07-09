@@ -5,7 +5,7 @@ import { ParentClient } from "@/components/ParentClient";
 export default async function ParentPage() {
   const actor = await currentActor();
   const students = actor
-    ? getStudents(actor.tenantId).map((s) => ({
+    ? (await getStudents(actor.tenantId)).map((s) => ({
         id: s.id,
         name: s.name,
         nickname: s.nickname,

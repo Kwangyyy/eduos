@@ -18,7 +18,7 @@ export async function POST(req: Request) {
 
   const courseId = body.courseId ?? "";
   // Cross-tenant guard: the course must belong to the caller's tenant.
-  if (!getCourse(actor.tenantId, courseId)) {
+  if (!(await getCourse(actor.tenantId, courseId))) {
     return NextResponse.json({ error: "Unknown course" }, { status: 400 });
   }
 

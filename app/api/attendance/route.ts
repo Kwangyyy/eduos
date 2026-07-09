@@ -14,12 +14,12 @@ export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const courseId = searchParams.get("courseId") ?? "";
   const date = searchParams.get("date") ?? "";
-  if (!getCourse(actor.tenantId, courseId) || !date) {
+  if (!(await getCourse(actor.tenantId, courseId)) || !date) {
     return NextResponse.json({ error: "Missing courseId or date" }, { status: 400 });
   }
 
   const marks: Record<string, AttendanceRecord["status"]> = {};
-  for (const r of getAttendance(actor.tenantId, courseId)) {
+  for (const r of await getAttendance(actor.tenantId, courseId)) {
     if (r.date === date) marks[r.studentId] = r.status;
   }
   return NextResponse.json({ marks });
@@ -38,10 +38,10 @@ export async function POST(req: Request) {
 
   const { courseId, date, marks } = body;
   // Cross-tenant guard: course must belong to the caller's tenant.
-  if (!courseId || !getCourse(actor.tenantId, courseId) || !date || !marks) {
+  if (!courseId || !(await getCourse(actor.tenantId, courseId)) || !date || !marks) {
     return NextResponse.json({ error: "Missing courseId, date or marks" }, { status: 400 });
   }
 
-  upsertAttendance(actor.tenantId, courseId, date, marks);
+  await upsertAttendance(actor.tenantId, courseId, date, marks);
   return NextResponse.json({ ok: true, saved: Object.keys(marks).length });
 }

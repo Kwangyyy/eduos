@@ -14,13 +14,13 @@ import {
 import type { CourseBreakdown, SchoolAnalytics } from "./types";
 
 // Deterministic aggregation across all of the tenant's courses.
-function aggregate(tenantId: string): {
+async function aggregate(tenantId: string): Promise<{
   courses: CourseBreakdown[];
   totalStudents: number;
   avgScorePct: number;
   avgAttendancePct: number;
   atRiskCount: number;
-} {
+}> {
   const courses: CourseBreakdown[] = [];
   const studentIds = new Set<string>();
   let scoreSum = 0;
@@ -29,8 +29,8 @@ function aggregate(tenantId: string): {
   let attN = 0;
   let totalAtRisk = 0;
 
-  for (const course of getCourses(tenantId)) {
-    const students = getStudentsInCourse(tenantId, course.id);
+  for (const course of await getCourses(tenantId)) {
+    const students = await getStudentsInCourse(tenantId, course.id);
     let cScoreSum = 0;
     let cScoreN = 0;
     let cAttPresent = 0;
@@ -39,8 +39,8 @@ function aggregate(tenantId: string): {
 
     for (const s of students) {
       studentIds.add(s.id);
-      const scores = getScores(tenantId, course.id, s.id);
-      const att = getAttendance(tenantId, course.id, s.id);
+      const scores = await getScores(tenantId, course.id, s.id);
+      const att = await getAttendance(tenantId, course.id, s.id);
       const present = att.filter((a) => a.status !== "absent").length;
       const attPct = att.length ? present / att.length : 1;
 
@@ -87,7 +87,7 @@ function aggregate(tenantId: string): {
   };
 }
 
-function ruleNarrative(a: ReturnType<typeof aggregate>): { headline: string; narrative: string; recommendations: string[] } {
+function ruleNarrative(a: Awaited<ReturnType<typeof aggregate>>): { headline: string; narrative: string; recommendations: string[] } {
   const weakest = [...a.courses].sort((x, y) => x.avgScorePct - y.avgScorePct)[0];
   const strongest = [...a.courses].sort((x, y) => y.avgScorePct - x.avgScorePct)[0];
 
@@ -125,7 +125,7 @@ const SCHEMA: GeminiSchema = {
 };
 
 export async function generateSchoolAnalytics(tenantId: string): Promise<SchoolAnalytics> {
-  const a = aggregate(tenantId);
+  const a = await aggregate(tenantId);
   const base = {
     totalStudents: a.totalStudents,
     totalCourses: a.courses.length,

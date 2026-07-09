@@ -4,6 +4,6 @@ import { InsightsClient } from "@/components/InsightsClient";
 
 export default async function InsightsPage() {
   const actor = await currentActor();
-  const courses = actor ? getCourses(actor.tenantId).map((c) => ({ id: c.id, name: c.name })) : [];
+  const courses = actor ? (await getCourses(actor.tenantId)).map((c) => ({ id: c.id, name: c.name })) : [];
   return <InsightsClient courses={courses} />;
 }

@@ -25,9 +25,9 @@ export const authOptions: NextAuthOptions = {
         username: { label: "Username", type: "text" },
         password: { label: "Password", type: "password" },
       },
-      authorize(credentials) {
+      async authorize(credentials) {
         if (!credentials?.username || !credentials?.password) return null;
-        const user = findUser(credentials.username);
+        const user = await findUser(credentials.username);
         if (!user || !verifyPassword(user, credentials.password)) return null;
         return { id: user.username, name: user.name, role: user.role, tenantId: user.tenantId } as {
           id: string;
@@ -54,7 +54,7 @@ export const authOptions: NextAuthOptions = {
         const tenantId = (token.tenantId as string) ?? "";
         (session.user as { role?: Role }).role = (token.role as Role) ?? "student";
         (session.user as { tenantId?: string }).tenantId = tenantId;
-        (session.user as { tenant?: Tenant }).tenant = getTenant(tenantId);
+        (session.user as { tenant?: Tenant }).tenant = await getTenant(tenantId);
       }
       return session;
     },

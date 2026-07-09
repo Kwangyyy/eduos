@@ -30,21 +30,21 @@ interface Metrics {
   risk: RiskLevel;
 }
 
-function computeMetrics(req: ParentRequest): Metrics | null {
+async function computeMetrics(req: ParentRequest): Promise<Metrics | null> {
   const { tenantId } = req;
-  const student = getStudent(tenantId, req.studentId);
+  const student = await getStudent(tenantId, req.studentId);
   if (!student) return null;
 
-  const courses = getCoursesForStudent(tenantId, req.studentId);
-  const course = (req.courseId && getCourse(tenantId, req.courseId)) || courses[0];
+  const courses = await getCoursesForStudent(tenantId, req.studentId);
+  const course = (req.courseId ? await getCourse(tenantId, req.courseId) : undefined) || courses[0];
   const courseId = course?.id ?? "";
 
-  const scores = getScores(tenantId, courseId, req.studentId);
+  const scores = await getScores(tenantId, courseId, req.studentId);
   const avgScorePct = scores.length
     ? Math.round((scores.reduce((a, r) => a + r.score / r.max, 0) / scores.length) * 100)
     : 0;
 
-  const att = getAttendance(tenantId, courseId, req.studentId);
+  const att = await getAttendance(tenantId, courseId, req.studentId);
   const present = att.filter((a) => a.status !== "absent").length;
   const attendancePct = att.length ? Math.round((present / att.length) * 100) : 100;
 
@@ -124,7 +124,7 @@ function templateMessage(m: Metrics, req: ParentRequest): string {
 }
 
 export async function draftParentMessage(req: ParentRequest): Promise<ParentMessage | null> {
-  const m = computeMetrics(req);
+  const m = await computeMetrics(req);
   if (!m) return null;
 
   const base = {

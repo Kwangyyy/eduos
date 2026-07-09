@@ -36,7 +36,7 @@ export async function POST(req: Request) {
 
   try {
     const content = await generateContent(request);
-    saveGeneratedContent(actor.tenantId, content);
+    await saveGeneratedContent(actor.tenantId, content);
     return NextResponse.json(content);
   } catch (e) {
     return NextResponse.json(
