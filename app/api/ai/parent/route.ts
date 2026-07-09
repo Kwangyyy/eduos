@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { draftParentMessage, type ParentRequest } from "@/lib/aiParent";
+import { currentActor } from "@/lib/auth";
 import type { ParentIntent } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -7,6 +8,9 @@ export const dynamic = "force-dynamic";
 const INTENTS: ParentIntent[] = ["progress", "absence", "exam", "praise", "custom"];
 
 export async function POST(req: Request) {
+  const actor = await currentActor();
+  if (!actor) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
   let body: Partial<ParentRequest>;
   try {
     body = await req.json();
@@ -19,6 +23,7 @@ export async function POST(req: Request) {
   }
 
   const request: ParentRequest = {
+    tenantId: actor.tenantId,
     studentId: body.studentId,
     courseId: body.courseId,
     intent: INTENTS.includes(body.intent as ParentIntent) ? (body.intent as ParentIntent) : "progress",

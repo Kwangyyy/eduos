@@ -13,6 +13,7 @@ import {
 import type { ParentIntent, ParentMessage, RiskLevel } from "./types";
 
 export interface ParentRequest {
+  tenantId: string;
   studentId: string;
   courseId?: string;      // defaults to the student's first enrolled course
   intent: ParentIntent;
@@ -30,19 +31,20 @@ interface Metrics {
 }
 
 function computeMetrics(req: ParentRequest): Metrics | null {
-  const student = getStudent(req.studentId);
+  const { tenantId } = req;
+  const student = getStudent(tenantId, req.studentId);
   if (!student) return null;
 
-  const courses = getCoursesForStudent(req.studentId);
-  const course = (req.courseId && getCourse(req.courseId)) || courses[0];
+  const courses = getCoursesForStudent(tenantId, req.studentId);
+  const course = (req.courseId && getCourse(tenantId, req.courseId)) || courses[0];
   const courseId = course?.id ?? "";
 
-  const scores = getScores(courseId, req.studentId);
+  const scores = getScores(tenantId, courseId, req.studentId);
   const avgScorePct = scores.length
     ? Math.round((scores.reduce((a, r) => a + r.score / r.max, 0) / scores.length) * 100)
     : 0;
 
-  const att = getAttendance(courseId, req.studentId);
+  const att = getAttendance(tenantId, courseId, req.studentId);
   const present = att.filter((a) => a.status !== "absent").length;
   const attendancePct = att.length ? Math.round((present / att.length) * 100) : 100;
 

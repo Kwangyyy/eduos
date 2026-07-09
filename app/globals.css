@@ -4,6 +4,13 @@
 
 :root {
   color-scheme: light;
+  /* Default brand palette (blue). Overridden per tenant at runtime by BrandProvider. */
+  --brand-50: 238 246 255;
+  --brand-100: 217 234 255;
+  --brand-300: 142 193 255;
+  --brand-600: 30 94 235;
+  --brand-700: 24 73 208;
+  --brand-800: 26 62 168;
 }
 
 body {

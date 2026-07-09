@@ -22,17 +22,17 @@ interface Metrics {
 }
 
 // Deterministic core — computed identically whether or not AI is enabled.
-function computeMetrics(courseId: string): Metrics[] {
-  const students = getStudentsInCourse(courseId);
+function computeMetrics(tenantId: string, courseId: string): Metrics[] {
+  const students = getStudentsInCourse(tenantId, courseId);
   return students.map((s) => {
-    const scores = getScores(courseId, s.id);
+    const scores = getScores(tenantId, courseId, s.id);
     const avgScorePct = scores.length
       ? Math.round(
           (scores.reduce((a, r) => a + r.score / r.max, 0) / scores.length) * 100,
         )
       : 0;
 
-    const att = getAttendance(courseId, s.id);
+    const att = getAttendance(tenantId, courseId, s.id);
     const present = att.filter((a) => a.status !== "absent").length;
     const attendancePct = att.length ? Math.round((present / att.length) * 100) : 100;
 
@@ -99,10 +99,10 @@ const SUMMARY_SCHEMA: GeminiSchema = {
   required: ["headline", "summaries"],
 };
 
-export async function generateClassInsight(courseId: string): Promise<ClassInsight> {
-  const course = getCourse(courseId);
+export async function generateClassInsight(tenantId: string, courseId: string): Promise<ClassInsight> {
+  const course = getCourse(tenantId, courseId);
   const courseName = course ? course.name.th : courseId;
-  const metrics = computeMetrics(courseId);
+  const metrics = computeMetrics(tenantId, courseId);
   const atRiskCount = metrics.filter((m) => m.risk !== "low").length;
 
   const buildStudents = (

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
 import { useI18n } from "@/lib/i18n";
 import { canAccess, ROLE_LABEL } from "@/lib/rbac";
-import type { Role } from "@/lib/types";
+import type { Role, Tenant } from "@/lib/types";
 import { LanguageToggle } from "./LanguageToggle";
 
 const LINKS = [
@@ -26,14 +26,18 @@ export function Nav() {
   const { t } = useI18n();
   const pathname = usePathname();
   const { data: session, status } = useSession();
-  const role = (session?.user as { role?: Role } | undefined)?.role;
+  const user = session?.user as { role?: Role; tenant?: Tenant } | undefined;
+  const role = user?.role;
+  const tenant = user?.tenant;
+  const wordmark = tenant?.name ?? t("appTitle");
+  const initial = (tenant?.name ?? "E").trim().charAt(0).toUpperCase();
 
   const Brand = (
     <Link href="/" className="flex items-center gap-2">
-      <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 text-sm font-bold text-white">E</span>
-      <span className="text-lg font-bold text-slate-900">{t("appTitle")}</span>
+      <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 text-sm font-bold text-white">{initial}</span>
+      <span className="text-lg font-bold text-slate-900">{wordmark}</span>
       <span className="hidden rounded-full bg-brand-50 px-2 py-0.5 text-xs font-medium text-brand-700 sm:inline">
-        {t("tutorEdition")}
+        {tenant ? "EduOS" : t("tutorEdition")}
       </span>
     </Link>
   );

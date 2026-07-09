@@ -64,6 +64,7 @@ function templateContent(req: ContentRequest): GeneratedContent {
 
   return {
     id: id(),
+    tenantId: "",
     subject: req.subject,
     level: req.level,
     topic: req.topic,
@@ -134,6 +135,7 @@ export async function generateContent(req: ContentRequest): Promise<GeneratedCon
 
     return {
       id: id(),
+      tenantId: "",
       subject: req.subject,
       level: req.level,
       topic: req.topic,

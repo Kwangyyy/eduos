@@ -9,6 +9,7 @@ import { getCourses } from "./store";
 import type { Timetable, TimetableCell } from "./types";
 
 export interface TimetableRequest {
+  tenantId: string;
   sessionsPerWeek: number; // per course, 1–5
   days: string[];
   slots: string[];
@@ -30,7 +31,7 @@ function schedule(req: TimetableRequest): { cells: TimetableCell[]; unplaced: nu
   const cells: TimetableCell[] = [];
   for (const day of days) for (const slot of slots) cells.push({ day, slot });
 
-  const courses = getCourses();
+  const courses = getCourses(req.tenantId);
   const daysUsed = new Map<string, Set<string>>(); // courseId -> set of days
   let unplaced = 0;
 
@@ -80,7 +81,7 @@ export async function generateTimetable(req: TimetableRequest): Promise<Timetabl
   const { cells, unplaced } = schedule(req);
 
   const capacity = days.length * slots.length;
-  const demand = getCourses().length * clamp(req.sessionsPerWeek, 1, 5, 2);
+  const demand = getCourses(req.tenantId).length * clamp(req.sessionsPerWeek, 1, 5, 2);
   const notes = ruleNotes(unplaced, capacity, demand);
   const placed = cells.filter((c) => c.courseId);
 

@@ -3,11 +3,11 @@
 // Roles ride on the JWT/session so RBAC (lib/rbac.ts) works everywhere.
 
 import { scryptSync, timingSafeEqual } from "node:crypto";
-import type { NextAuthOptions } from "next-auth";
+import { getServerSession, type NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { AUTH_SECRET } from "./authSecret";
-import { findUser } from "./store";
-import type { Role, User } from "./types";
+import { findUser, getTenant } from "./store";
+import type { Role, Tenant, User } from "./types";
 
 export { AUTH_SECRET };
 
@@ -29,10 +29,11 @@ export const authOptions: NextAuthOptions = {
         if (!credentials?.username || !credentials?.password) return null;
         const user = findUser(credentials.username);
         if (!user || !verifyPassword(user, credentials.password)) return null;
-        return { id: user.username, name: user.name, role: user.role } as {
+        return { id: user.username, name: user.name, role: user.role, tenantId: user.tenantId } as {
           id: string;
           name: string;
           role: Role;
+          tenantId: string;
         };
       },
     }),
@@ -42,14 +43,28 @@ export const authOptions: NextAuthOptions = {
   pages: { signIn: "/login" },
   callbacks: {
     async jwt({ token, user }) {
-      if (user) token.role = (user as { role?: Role }).role;
+      if (user) {
+        token.role = (user as { role?: Role }).role;
+        token.tenantId = (user as { tenantId?: string }).tenantId;
+      }
       return token;
     },
     async session({ session, token }) {
       if (session.user) {
+        const tenantId = (token.tenantId as string) ?? "";
         (session.user as { role?: Role }).role = (token.role as Role) ?? "student";
+        (session.user as { tenantId?: string }).tenantId = tenantId;
+        (session.user as { tenant?: Tenant }).tenant = getTenant(tenantId);
       }
       return session;
     },
   },
 };
+
+// Server helper: the signed-in user's tenant + role (for routes / server pages).
+export async function currentActor(): Promise<{ tenantId: string; role: Role } | null> {
+  const session = await getServerSession(authOptions);
+  const u = session?.user as { tenantId?: string; role?: Role } | undefined;
+  if (!u?.tenantId || !u?.role) return null;
+  return { tenantId: u.tenantId, role: u.role };
+}

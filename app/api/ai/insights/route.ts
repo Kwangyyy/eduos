@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
 import { generateClassInsight } from "@/lib/aiInsights";
 import { getCourse } from "@/lib/store";
+import { currentActor } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
+  const actor = await currentActor();
+  if (!actor) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
   let body: { courseId?: string };
   try {
     body = await req.json();
@@ -13,12 +17,13 @@ export async function POST(req: Request) {
   }
 
   const courseId = body.courseId ?? "";
-  if (!getCourse(courseId)) {
+  // Cross-tenant guard: the course must belong to the caller's tenant.
+  if (!getCourse(actor.tenantId, courseId)) {
     return NextResponse.json({ error: "Unknown course" }, { status: 400 });
   }
 
   try {
-    const insight = await generateClassInsight(courseId);
+    const insight = await generateClassInsight(actor.tenantId, courseId);
     return NextResponse.json(insight);
   } catch (e) {
     return NextResponse.json(

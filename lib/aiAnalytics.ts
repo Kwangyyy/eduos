@@ -13,8 +13,8 @@ import {
 } from "./store";
 import type { CourseBreakdown, SchoolAnalytics } from "./types";
 
-// Deterministic aggregation across all courses.
-function aggregate(): {
+// Deterministic aggregation across all of the tenant's courses.
+function aggregate(tenantId: string): {
   courses: CourseBreakdown[];
   totalStudents: number;
   avgScorePct: number;
@@ -29,8 +29,8 @@ function aggregate(): {
   let attN = 0;
   let totalAtRisk = 0;
 
-  for (const course of getCourses()) {
-    const students = getStudentsInCourse(course.id);
+  for (const course of getCourses(tenantId)) {
+    const students = getStudentsInCourse(tenantId, course.id);
     let cScoreSum = 0;
     let cScoreN = 0;
     let cAttPresent = 0;
@@ -39,8 +39,8 @@ function aggregate(): {
 
     for (const s of students) {
       studentIds.add(s.id);
-      const scores = getScores(course.id, s.id);
-      const att = getAttendance(course.id, s.id);
+      const scores = getScores(tenantId, course.id, s.id);
+      const att = getAttendance(tenantId, course.id, s.id);
       const present = att.filter((a) => a.status !== "absent").length;
       const attPct = att.length ? present / att.length : 1;
 
@@ -124,8 +124,8 @@ const SCHEMA: GeminiSchema = {
   required: ["headline", "narrative", "recommendations"],
 };
 
-export async function generateSchoolAnalytics(): Promise<SchoolAnalytics> {
-  const a = aggregate();
+export async function generateSchoolAnalytics(tenantId: string): Promise<SchoolAnalytics> {
+  const a = aggregate(tenantId);
   const base = {
     totalStudents: a.totalStudents,
     totalCourses: a.courses.length,

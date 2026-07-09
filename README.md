@@ -44,8 +44,22 @@ npm run dev      # http://localhost:3200
 Next.js 14 (App Router) · TypeScript · Tailwind CSS · Gemini (optional, free tier).
 Conventions mirror the sibling *AI Profit Lab* project.
 
-## Roadmap (next iterations)
+## Multi-tenant + white-label (Iteration 3)
 
-- **Iter 2**: `next-auth` + RBAC permission matrix; swap store → `@vercel/postgres`;
-  Attendance / Timetable / Enrollment / Payment modules.
-- **Iter 3**: multi-tenant isolation + white-label theming; Marketplace / Affiliate; mobile.
+EduOS is multi-tenant: each school's data is isolated by `tenantId` and each has its own brand
+palette applied at runtime (CSS variables → Tailwind `brand` colors). Seeded schools:
+
+- `owner / owner123` → **บ้านคณิต Tutor** (blue) — sees only its own courses/students.
+- `owner2 / owner123` → **Bright English Academy** (emerald) — a completely separate roster.
+
+Other demo logins (School A): `teacher/teacher123`, `student/student123`.
+
+## Deploying
+
+Runs locally at zero cost on the JSON-file store. To put it online, see **[DEPLOY.md](DEPLOY.md)**
+(Vercel + free Neon Postgres — only `lib/db.ts` changes).
+
+## Roadmap
+
+- Tenant self-signup, subdomain routing, per-tenant billing.
+- Marketplace / Affiliate; mobile apps.

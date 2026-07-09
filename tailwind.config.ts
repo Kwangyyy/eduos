@@ -8,17 +8,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Driven by CSS variables so each tenant can re-theme at runtime
+        // (see globals.css defaults + components/BrandProvider.tsx).
         brand: {
-          50: "#eef6ff",
-          100: "#d9eaff",
-          200: "#bcd9ff",
-          300: "#8ec1ff",
-          400: "#589fff",
-          500: "#317bf6",
-          600: "#1e5eeb",
-          700: "#1849d0",
-          800: "#1a3ea8",
-          900: "#1b3885",
+          50: "rgb(var(--brand-50) / <alpha-value>)",
+          100: "rgb(var(--brand-100) / <alpha-value>)",
+          300: "rgb(var(--brand-300) / <alpha-value>)",
+          600: "rgb(var(--brand-600) / <alpha-value>)",
+          700: "rgb(var(--brand-700) / <alpha-value>)",
+          800: "rgb(var(--brand-800) / <alpha-value>)",
         },
       },
       fontFamily: {

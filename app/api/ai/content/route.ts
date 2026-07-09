@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { generateContent, type ContentRequest } from "@/lib/aiContent";
 import { saveGeneratedContent } from "@/lib/store";
+import { currentActor } from "@/lib/auth";
 import { SUBJECTS } from "@/lib/subjects";
 import type { Subject } from "@/lib/types";
 
@@ -30,9 +31,12 @@ export async function POST(req: Request) {
     numQuestions: body.numQuestions ?? 5,
   };
 
+  const actor = await currentActor();
+  if (!actor) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
   try {
     const content = await generateContent(request);
-    saveGeneratedContent(content);
+    saveGeneratedContent(actor.tenantId, content);
     return NextResponse.json(content);
   } catch (e) {
     return NextResponse.json(

@@ -16,8 +16,21 @@ export interface User {
   username: string;
   name: string;
   role: Role;
+  tenantId: string;
   salt: string;      // hex
   hash: string;      // hex scrypt(password, salt)
+}
+
+// ── Multi-tenant / White-label ──────────────────────────────────────────────
+// Brand shades actually used by the UI, each as an "R G B" triplet for CSS vars.
+export type BrandShade = "50" | "100" | "300" | "600" | "700" | "800";
+export type BrandPalette = Record<BrandShade, string>;
+
+export interface Tenant {
+  id: string;
+  slug: string;
+  name: string;
+  brand: BrandPalette;
 }
 
 // Thai education levels used by the tutoring-school context.
@@ -38,6 +51,7 @@ export type Subject =
 
 export interface Course {
   id: string;
+  tenantId: string;
   name: Bilingual;
   subject: Subject;
   level: GradeLevel;
@@ -46,6 +60,7 @@ export interface Course {
 
 export interface Student {
   id: string;
+  tenantId: string;
   name: string;         // Thai display name
   nickname: string;
   level: GradeLevel;
@@ -53,12 +68,14 @@ export interface Student {
 }
 
 export interface Enrollment {
+  tenantId: string;
   studentId: string;
   courseId: string;
 }
 
 // A single graded assessment result for a student in a course.
 export interface ScoreRecord {
+  tenantId: string;
   studentId: string;
   courseId: string;
   assessment: string;   // e.g. "Quiz 1", "Midterm"
@@ -69,6 +86,7 @@ export interface ScoreRecord {
 
 // One session's attendance mark.
 export interface AttendanceRecord {
+  tenantId: string;
   studentId: string;
   courseId: string;
   date: string;         // ISO date
@@ -86,6 +104,7 @@ export interface QuizQuestion {
 
 export interface GeneratedContent {
   id: string;
+  tenantId: string;
   subject: Subject;
   level: GradeLevel;
   topic: string;
